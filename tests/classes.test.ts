@@ -12,6 +12,7 @@ import { scanFrontmatter } from "../src/domain/frontmatter";
 import {
   buildNoteDocument,
   buildTemplateBody,
+  NOTE_TEMPLATES,
 } from "../src/domain/noteTemplates";
 import type { CourseRegistration } from "../src/services/settings";
 
@@ -141,6 +142,25 @@ describe("classes domain", () => {
     expect(doc.slice(scan.bodyStartOffset)).toBe("\n");
     expect(doc).not.toContain("# 2026-11-24 デザイン史B");
     expect(doc).not.toContain("## 授業メモ");
+  });
+
+  it("全カテゴリのテンプレートが空文字で、buildNoteDocument が白紙ノートを生成する", () => {
+    for (const template of NOTE_TEMPLATES) {
+      expect(buildTemplateBody(template.id)).toBe("");
+      const doc = buildNoteDocument({
+        body: buildTemplateBody(template.id),
+        createdAt: "2026-12-01T00:15:00+09:00",
+        kind: template.kind,
+        title: `テスト-${template.id}`,
+      });
+      const scan = scanFrontmatter(doc);
+      expect(scan.present).toBe(true);
+      expect(scan.closed).toBe(true);
+      expect(scan.fields.kind).toBe(template.kind);
+      expect(doc.slice(scan.bodyStartOffset)).toBe("\n");
+      expect(doc).not.toContain(`# テスト-${template.id}`);
+      expect(doc).not.toContain("## ");
+    }
   });
 
   it("classNotePreview がH1や空の見出しを除いた複数行プレビューを返す", () => {

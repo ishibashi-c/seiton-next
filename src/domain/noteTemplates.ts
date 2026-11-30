@@ -80,27 +80,8 @@ export function findTemplate(id: string): NoteTemplate {
   );
 }
 
-export function buildTemplateBody(id: NoteTemplateId): string {
-  switch (id) {
-    case "class":
-      return "";
-    case "idea":
-      return "## アイデア\n\n## 次に試すこと\n";
-    case "article":
-      return "## 概要\n\n## 要点\n\n## 引用・参考\n";
-    case "task":
-      return "## やること\n\n- [ ] \n\n## メモ\n";
-    case "collection":
-      return "## 集めたもの\n\n";
-    case "profile":
-      return "## プロフィール\n\n## 興味・関心\n";
-    case "reading":
-      return "## 感想\n\n## 引用\n";
-    case "project":
-      return "## 目的\n\n## 進め方\n\n## 関連情報\n";
-    default:
-      return "## メモ\n";
-  }
+export function buildTemplateBody(_id: NoteTemplateId): string {
+  return "";
 }
 
 export type ClassNoteType = "lecture" | "extra";
@@ -159,7 +140,7 @@ export function buildNoteDocument(input: NoteDocumentInput): string {
     fields.projects = `\n  - ${yamlQuoted(wikiLink(input.project.trim()))}`;
   }
   const frontmatter = buildFrontmatter(fields, eol);
-  if (input.kind === "class" && input.body === "") {
+  if (input.body === "") {
     return `${frontmatter}${eol}`;
   }
   return `${frontmatter}${eol}# ${input.title}${eol}${eol}${input.body}`;
