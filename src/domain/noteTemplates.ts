@@ -146,11 +146,7 @@ export function buildNoteDocument(input: NoteDocumentInput): string {
   return `${frontmatter}${eol}# ${input.title}${eol}${eol}${input.body}`;
 }
 
-export function datedNotePath(dateKey: string, title: string): string {
-  return `Seiton/Notes/${dateKey}-${sanitizeNoteTitle(title)}.md`;
-}
-
-export function projectNotePath(title: string): string {
+export function notePath(title: string): string {
   return `Seiton/Notes/${sanitizeNoteTitle(title)}.md`;
 }
 

@@ -12,7 +12,9 @@ import { scanFrontmatter } from "../src/domain/frontmatter";
 import {
   buildNoteDocument,
   buildTemplateBody,
+  classNotePath,
   NOTE_TEMPLATES,
+  notePath,
 } from "../src/domain/noteTemplates";
 import type { CourseRegistration } from "../src/services/settings";
 
@@ -161,6 +163,15 @@ describe("classes domain", () => {
       expect(doc).not.toContain(`# テスト-${template.id}`);
       expect(doc).not.toContain("## ");
     }
+  });
+
+  it("notePath が日付なしパスを返し、classNotePath は講義日付きパスを返す", () => {
+    expect(notePath("新機能のアイデア")).toBe(
+      "Seiton/Notes/新機能のアイデア.md"
+    );
+    expect(classNotePath("2026-12-01", "デザイン史")).toBe(
+      "Seiton/Notes/2026-12-01 デザイン史.md"
+    );
   });
 
   it("classNotePreview がH1や空の見出しを除いた複数行プレビューを返す", () => {

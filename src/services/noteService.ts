@@ -12,9 +12,8 @@ import {
   buildTemplateBody,
   classExtraNotePath,
   classNotePath,
-  datedNotePath,
   findTemplate,
-  projectNotePath,
+  notePath,
 } from "../domain/noteTemplates";
 import { formatLocalIso } from "../domain/time";
 import type { PropertyService } from "./propertyService";
@@ -54,7 +53,6 @@ export class NoteService {
     const kind = template.kind;
     const now = new Date();
     const createdAt = formatLocalIso(now);
-    const dateKey = createdAt.slice(0, 10);
     const course = input.course?.trim() ?? "";
     const isClass = template.id === "class";
     const isExtraClass = isClass && input.classNoteType === "extra";
@@ -77,14 +75,11 @@ export class NoteService {
         : isClass
           ? `${lectureDate} ${course}`
           : "無題");
-    const base =
-      template.id === "project"
-        ? projectNotePath(title)
-        : isExtraClass
-          ? classExtraNotePath(lectureDate, course, extraLabel)
-          : isClass
-            ? classNotePath(lectureDate, course)
-            : datedNotePath(dateKey, title);
+    const base = isExtraClass
+      ? classExtraNotePath(lectureDate, course, extraLabel)
+      : isClass
+        ? classNotePath(lectureDate, course)
+        : notePath(title);
     const body = buildTemplateBody(template.id);
     const content = buildNoteDocument({
       body,
